@@ -19,7 +19,7 @@ jobs:
               deploymentTarget: "16.0"
               sources:
                 - path: .
-                  excludes: [".github/**", "project.yml"]
+                  excludes: [".github/**", "project.yml", "build/**", "*.xcodeproj/**"]
               settings:
                 base:
                   GENERATE_INFOPLIST_FILE: YES
@@ -33,8 +33,8 @@ jobs:
           EOF
           xcodegen generate
       - run: |
-          xcodebuild -project Craft3D.xcodeproj -scheme Craft3D -configuration Release -sdk iphoneos CODE_SIGN_ALLOWED=NO CONFIGURATION_BUILD_DIR=build
-          mkdir -p Payload && cp -r build/Craft3D.app Payload/ && zip -r Craft3D.ipa Payload
+          xcodebuild -project Craft3D.xcodeproj -scheme Craft3D -configuration Release -sdk iphoneos CODE_SIGN_ALLOWED=NO CONFIGURATION_BUILD_DIR=/tmp/Craft3DBuild
+          mkdir -p Payload && cp -r /tmp/Craft3DBuild/Craft3D.app Payload/ && zip -r Craft3D.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
           name: Craft3D-IPA
