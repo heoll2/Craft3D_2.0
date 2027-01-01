@@ -43,7 +43,6 @@ struct BedrockHUDOverlay: View {
                         .foregroundColor(.yellow)
                         .cornerRadius(4)
                 }
-                
                 Spacer()
                 
                 HStack(alignment: .bottom) {
@@ -203,4 +202,53 @@ struct BedrockHUDOverlay: View {
                     Text("ПАУЗА")
                         .font(.title3).bold()
                         .foregroundColor(.white)
+
+                    Button("Продолжить") {
+                        game.isPaused = false
+                    }
+                    .frame(width: 180, height: 44)
+                    .background(Color.white.opacity(0.9))
+                    .foregroundColor(.black)
+
+                    Button(game.isCreative ? "Выживание" : "Творческий режим") {
+                        game.isCreative.toggle()
+                    }
+                    .frame(width: 180, height: 44)
+                    .background(Color.black.opacity(0.75))
+                    .foregroundColor(.white)
+
+                    Button("Обновить текстуры") {
+                        game.reloadExternalTextures()
+                    }
+                    .frame(width: 180, height: 44)
+                    .background(Color.black.opacity(0.75))
+                    .foregroundColor(.white)
+                }
+                .padding(20)
+                .background(Color.black.opacity(0.72))
+                .cornerRadius(8)
+            }
+        }
+    }
+}
+
+struct BedrockPadBtn: View {
+    let icon: String
+    let onDown: () -> Void
+    let onUp: () -> Void
+
+    var body: some View {
+        Image(systemName: icon)
+            .font(.headline)
+            .frame(width: 44, height: 44)
+            .background(Color.black.opacity(0.6))
+            .foregroundColor(.white)
+            .border(Color.white.opacity(0.5), width: 1)
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { _ in onDown() }
+                    .onEnded { _ in onUp() }
+            )
+    }
+}
                     
