@@ -217,3 +217,57 @@ class TextureAtlasBuilder {
             cg.fill(CGRect(x: rect.minX, y: rect.minY + step * 5, width: rect.width, height: step * 6))
             UIColor.black.setFill()
             cg.fill(CGRect(x: rect.minX + step * 3, y: rect.minY + step * 6, width: step * 2, height: step * 4))
+        case .tntTop:
+            UIColor(red: 0.92, green: 0.78, blue: 0.22, alpha: 1).setFill()
+            cg.fill(rect)
+            UIColor(red: 0.55, green: 0.12, blue: 0.10, alpha: 1).setFill()
+            for rY in [2, 8, 14] {
+                cg.fill(CGRect(x: rect.minX, y: rect.minY + CGFloat(rY) * step,
+                               width: rect.width, height: step))
+            }
+        }
+    }
+
+    func tileFor(block: BlockID, face: Int) -> Tile {
+        switch block {
+        case .grass:
+            if face == 0 { return .grassTop }
+            if face == 1 { return .dirt }
+            return .grassSide
+        case .dirt: return .dirt
+        case .stone: return .stone
+        case .oakLog:
+            return face == 0 || face == 1 ? .logTop : .logSide
+        case .oakPlanks: return .planks
+        case .leaves: return .leaves
+        case .sand: return .sand
+        case .water: return .water
+        case .diamondOre: return .diamondOre
+        case .bedrock: return .bedrock
+        case .packedIce: return .packedIce
+        case .brittleIce: return .brittleIce
+        case .tnt:
+            return face == 0 || face == 1 ? .tntTop : .tntSide
+        case .air: return .dirt
+        }
+    }
+
+    struct UVRect {
+        let u0: Float
+        let v0: Float
+        let u1: Float
+        let v1: Float
+    }
+
+    func uvRect(for tile: Tile) -> UVRect {
+        let grid = Float(8)
+        let col = Float(tile.rawValue % 8)
+        let row = Float(tile.rawValue / 8)
+        let inset = Float(0.5) / 512.0
+        let u0 = col / grid + inset
+        let v0 = row / grid + inset
+        let u1 = (col + 1.0) / grid - inset
+        let v1 = (row + 1.0) / grid - inset
+        return UVRect(u0: u0, v0: v0, u1: u1, v1: v1)
+    }
+}
